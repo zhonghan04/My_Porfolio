@@ -1,4 +1,4 @@
-import { projects, getAllTags } from "@/data/projects";
+import { getPublishedProjects, getAllPublishedTags } from "@/lib/supabase/queries";
 import ProjectsFilter from "@/components/ProjectsFilter";
 
 export const metadata = {
@@ -6,8 +6,11 @@ export const metadata = {
   description: "A collection of full-stack projects built with React, Next.js, TypeScript, and more.",
 };
 
-export default function ProjectsPage() {
-  const allTags = getAllTags();
+export default async function ProjectsPage() {
+  const [projects, allTags] = await Promise.all([
+    getPublishedProjects(),
+    getAllPublishedTags(),
+  ]);
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">

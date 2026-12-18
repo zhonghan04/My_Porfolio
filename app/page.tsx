@@ -1,9 +1,9 @@
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
-import { getFeaturedProjects } from "@/data/projects";
+import { getFeaturedProjects } from "@/lib/supabase/queries";
 
-export default function HomePage() {
-  const featured = getFeaturedProjects();
+export default async function HomePage() {
+  const featured = await getFeaturedProjects();
 
   return (
     <div>
@@ -31,10 +31,7 @@ export default function HomePage() {
           <Link
             href="/contact"
             className="px-6 py-3 rounded-lg text-sm font-semibold transition-colors hover:text-white"
-            style={{
-              border: "1px solid var(--border)",
-              color: "var(--muted)",
-            }}
+            style={{ border: "1px solid var(--border)", color: "var(--muted)" }}
           >
             Get In Touch
           </Link>
@@ -47,27 +44,24 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
             Featured Projects
           </h2>
-          <Link
-            href="/projects"
-            className="text-sm transition-colors hover:text-white"
-            style={{ color: "var(--color-primary)" }}
-          >
+          <Link href="/projects" className="text-sm transition-colors hover:text-white" style={{ color: "var(--color-primary)" }}>
             View all →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        {featured.length === 0 ? (
+          <p style={{ color: "var(--muted)" }}>No featured projects yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {featured.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 联系 CTA */}
-      <section
-        className="border-t"
-        style={{ borderColor: "var(--border)" }}
-      >
+      <section className="border-t" style={{ borderColor: "var(--border)" }}>
         <div className="max-w-5xl mx-auto px-6 py-20 text-center">
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>
             Open to Opportunities
