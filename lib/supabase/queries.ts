@@ -1,8 +1,7 @@
-import { createClient as createServerClient } from "@/lib/supabase/server";
 import { createClient as createDirectClient } from "@supabase/supabase-js";
 import type { Project } from "@/types/project";
 
-// build 阶段（generateStaticParams）用这个，不依赖 cookies
+// 公开读取用直接 client（不依赖 cookies，速度更快，不会挂住）
 function getPublicClient() {
   return createDirectClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -28,7 +27,7 @@ function mapToProject(row: Record<string, unknown>, tagNames: string[]): Project
 
 // 读取所有已发布的项目（附标签），按 sort_order 排序
 export async function getPublishedProjects(): Promise<Project[]> {
-  const supabase = await createServerClient();
+  const supabase = getPublicClient();
 
   const { data, error } = await supabase
     .from("projects")
@@ -56,7 +55,7 @@ export async function getFeaturedProjects(): Promise<Project[]> {
 
 // 用 slug 读取单个项目
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  const supabase = await createServerClient();
+  const supabase = getPublicClient();
 
   const { data, error } = await supabase
     .from("projects")
@@ -84,7 +83,6 @@ export async function getAllPublishedTags(): Promise<string[]> {
 }
 
 // 读取所有已发布项目的 slug（给 generateStaticParams 用）
-// build 阶段用直接 client（不需要 cookies）
 export async function getAllPublishedSlugs(): Promise<string[]> {
   const supabase = getPublicClient();
 

@@ -27,10 +27,12 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // 用 getUser() 而不是 getSession()，因为 getUser() 每次都向 Supabase 验证
+  // middleware 用 getSession()：只读 cookie，不发网络请求，速度快
+  // 真正的身份验证在 admin/layout.tsx 里用 getUser() 做（第二道防线）
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user ?? null;
 
   const isAdminPath = request.nextUrl.pathname.startsWith("/admin");
   const isLoginPath = request.nextUrl.pathname === "/admin/login";
