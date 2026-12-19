@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { getProjectBySlug, getAllPublishedSlugs } from "@/lib/supabase/queries";
 import TagBadge from "@/components/TagBadge";
 import type { Metadata } from "next";
@@ -18,8 +19,13 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
   if (!project) return {};
   return {
-    title: `${project.title} | My Portfolio`,
+    title: project.title,
     description: project.summary,
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      images: project.coverImage ? [{ url: project.coverImage }] : [],
+    },
   };
 }
 
@@ -45,12 +51,16 @@ export default async function ProjectDetailPage({
 
       {/* 封面图 */}
       {project.coverImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={project.coverImage}
-          alt={project.title}
-          className="w-full h-56 object-cover rounded-xl mb-8"
-        />
+        <div className="relative w-full h-56 rounded-xl overflow-hidden mb-8">
+          <Image
+            src={project.coverImage}
+            alt={project.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+            priority
+          />
+        </div>
       ) : (
         <div
           className="w-full h-56 rounded-xl mb-8 flex items-center justify-center text-sm"

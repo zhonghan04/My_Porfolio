@@ -14,9 +14,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "My Portfolio",
-  description: "Full-stack developer portfolio built with Next.js and Supabase.",
+  title: { template: "%s | My Portfolio", default: "My Portfolio" },
+  description: "Full-stack developer portfolio built with Next.js, TypeScript, and Supabase.",
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    type: "website",
+    siteName: "My Portfolio",
+  },
 };
 
 export default function RootLayout({

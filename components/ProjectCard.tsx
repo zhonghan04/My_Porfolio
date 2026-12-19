@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Project } from "@/types/project";
 import TagBadge from "@/components/TagBadge";
 
@@ -13,13 +14,25 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       className="group block rounded-xl overflow-hidden transition-transform hover:-translate-y-1"
       style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
     >
-      {/* 封面图占位 */}
-      <div
-        className="w-full h-44 flex items-center justify-center text-sm"
-        style={{ background: "#1a1a1a", color: "var(--muted)" }}
-      >
-        Cover Image
-      </div>
+      {/* 封面图 */}
+      {project.coverImage ? (
+        <div className="relative w-full h-44">
+          <Image
+            src={project.coverImage}
+            alt={project.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        </div>
+      ) : (
+        <div
+          className="w-full h-44 flex items-center justify-center text-sm"
+          style={{ background: "#1a1a1a", color: "var(--muted)" }}
+        >
+          No Image
+        </div>
+      )}
 
       <div className="p-5">
         <h3
