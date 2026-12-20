@@ -13,7 +13,11 @@ export default async function Footer() {
           © {new Date().getFullYear()} My Portfolio. All rights reserved.
         </p>
 
-        <div className="flex gap-6">
+        <div className="flex items-center gap-6">
+          <span className="text-xs px-2 py-0.5 rounded font-mono"
+            style={{ background: "rgba(167,139,250,0.1)", color: "var(--color-primary)", border: "1px solid rgba(167,139,250,0.2)" }}>
+            v1.1
+          </span>
           <Link
             href="https://github.com/zhonghan04"
             target="_blank"

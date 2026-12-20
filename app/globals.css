@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
+/* Dark mode (default) */
 :root {
   --background: #0a0a0a;
   --surface:    #111111;
   --border:     #222222;
   --foreground: #ffffff;
   --muted:      #888888;
-
-  /* 主色：亮紫蓝渐变高亮 */
   --color-primary:       #a78bfa;
   --color-primary-hover: #c4b5fd;
+}
+
+/* Light mode */
+[data-theme="light"] {
+  --background: #ffffff;
+  --surface:    #f5f5f5;
+  --border:     #e0e0e0;
+  --foreground: #111111;
+  --muted:      #666666;
+  --color-primary:       #7c3aed;
+  --color-primary-hover: #6d28d9;
 }
 
 @theme inline {
