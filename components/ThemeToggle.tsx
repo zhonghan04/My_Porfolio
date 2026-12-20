@@ -1,28 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(true);
-  const [mounted, setMounted] = useState(false);
+  // null = not yet mounted, avoids SSR mismatch
+  const [theme, setTheme] = useState<"dark" | "light" | null>(null);
+  const initialized = useRef(false);
 
   useEffect(() => {
-    setMounted(true);
+    if (initialized.current) return;
+    initialized.current = true;
     const saved = localStorage.getItem("theme");
-    const dark = saved ? saved === "dark" : true;
-    setIsDark(dark);
-    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    const t: "dark" | "light" = saved === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    setTheme(t);
   }, []);
 
   function toggle() {
-    const next = !isDark;
-    setIsDark(next);
-    const theme = next ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
+    const next: "dark" | "light" = theme === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    setTheme(next);
   }
 
-  if (!mounted) return <div className="w-9 h-9" />;
+  if (theme === null) return <div className="w-9 h-9" />;
 
   return (
     <button
@@ -31,7 +32,7 @@ export function ThemeToggle() {
       className="w-9 h-9 flex items-center justify-center rounded-lg transition-colors"
       style={{ color: "var(--muted)", border: "1px solid var(--border)" }}
     >
-      {isDark ? (
+      {theme === "dark" ? (
         // Sun icon
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="5" strokeWidth={2} />
