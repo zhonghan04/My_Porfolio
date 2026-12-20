@@ -5,12 +5,39 @@ export const metadata: Metadata = {
   description: "Learn more about my background, skills, and experience.",
 };
 
-// 技能列表 — 按你真实掌握的修改
 const skills = {
-  Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML/CSS"],
-  Backend: ["Node.js", "REST API", "SQL", "PostgreSQL", "Supabase"],
-  Tools: ["Git", "GitHub", "VS Code", "Figma", "Vercel"],
+  Languages: ["TypeScript", "JavaScript", "C#", "Python", "SQL", "Java", "C++", "VB.NET"],
+  "Frontend": ["React", "Next.js", "Tailwind CSS", "HTML5", "CSS3", "Vite", "Axios", "Formik"],
+  "Backend & Databases": [".NET (DDD)", "Supabase", "PostgreSQL", "SQL Server", "Firebase", "Redis", "MySQL"],
+  "Tools & DevOps": ["Git", "GitHub", "GitHub Actions", "Vercel", "Visual Studio", "VS Code", "Nginx"],
+  "Concepts": ["REST APIs", "JWT Auth", "RBAC", "Two-Factor Auth", "Multi-Tenant SaaS", "Domain-Driven Design", "Database Normalization"],
 };
+
+const experience = [
+  {
+    role: "Software Developer",
+    company: "Prisma Technology Sdn Bhd — AiPayroll",
+    period: "Apr 2026 – May 2026",
+    location: "Skudai, Johor, Malaysia",
+    points: [
+      "Architected and delivered 20+ core features across a live C#/.NET and React/TypeScript multi-tenant SaaS using Domain-Driven Design.",
+      "Implemented Authentication Center with module-level RBAC, Two-Factor Authentication (Google Authenticator), and JWT-based session flows.",
+      "Diagnosed JWT token-size overflow caused by embedded permission data and migrated permissions to Redis cache, restoring stateless auth.",
+      "Built a multi-tenant attendance system with batch scheduling, automated OT/lateness metrics, and a hardware-to-payroll punch ingestion pipeline.",
+    ],
+  },
+  {
+    role: "Software Development Intern",
+    company: "Prisma Technology Sdn Bhd — AiPayroll",
+    period: "Jan 2026 – Mar 2026",
+    location: "Skudai, Johor, Malaysia",
+    points: [
+      "Engineered automated file generation for Malaysian tax reporting (LHDN CP21/22/39/8D) and major bank payment files (Maybank, CIMB, Public Bank).",
+      "Deployed on-site ZKTime biometric machine and wrote Python ETL scripts to transform raw punch data into payroll-ready attendance records.",
+      "Used GitHub Actions to automate build and testing workflows for CI on the main branch.",
+    ],
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -19,21 +46,22 @@ export default function AboutPage() {
         About Me
       </h1>
 
-      {/* 简介 */}
+      {/* Bio */}
       <section className="mb-12">
         <p className="text-base leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-          {/* 换成你自己的介绍 */}
-          Hi! I&apos;m Zhonghan, a fresh Diploma in IT graduate based in Malaysia. I enjoy
-          building full-stack web applications — from designing clean UIs to wiring up
-          databases and APIs.
+          Hi! I&apos;m Zhonghan, an Information Technology graduate from INTI International
+          University with hands-on full-stack engineering experience. I&apos;ve shipped production
+          features for a multi-tenant payroll SaaS, working across C#/.NET backends and
+          React/TypeScript frontends.
         </p>
         <p className="text-base leading-relaxed" style={{ color: "var(--muted)" }}>
-          I built this portfolio to document my learning journey and showcase projects I&apos;m
-          proud of. I&apos;m currently looking for internship or junior developer opportunities.
+          I enjoy building clean, functional web applications — from database design and
+          authentication systems to deployment and CI pipelines. Currently seeking Full-Stack
+          or Backend Software Engineering roles.
         </p>
       </section>
 
-      {/* 教育 */}
+      {/* Education */}
       <section className="mb-12">
         <h2 className="text-xl font-semibold mb-6" style={{ color: "var(--foreground)" }}>
           Education
@@ -44,22 +72,65 @@ export default function AboutPage() {
         >
           <div className="flex justify-between items-start flex-wrap gap-2">
             <div>
-              {/* 换成你真实的学校和课程名 */}
               <p className="font-medium" style={{ color: "var(--foreground)" }}>
                 Diploma in Information Technology
               </p>
               <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
-                Your College / University Name
+                INTI International University, Nilai, Malaysia
+              </p>
+              <p className="text-xs mt-1" style={{ color: "var(--color-primary)" }}>
+                CGPA: 3.32 / 4.00
               </p>
             </div>
             <span className="text-sm" style={{ color: "var(--muted)" }}>
-              2023 – 2026
+              Aug 2024 – Aug 2026
             </span>
           </div>
         </div>
       </section>
 
-      {/* 技能 */}
+      {/* Experience */}
+      <section className="mb-12">
+        <h2 className="text-xl font-semibold mb-6" style={{ color: "var(--foreground)" }}>
+          Experience
+        </h2>
+        <div className="flex flex-col gap-6">
+          {experience.map((job) => (
+            <div
+              key={job.role + job.period}
+              className="p-5 rounded-xl"
+              style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+            >
+              <div className="flex justify-between items-start flex-wrap gap-2 mb-3">
+                <div>
+                  <p className="font-medium" style={{ color: "var(--foreground)" }}>
+                    {job.role}
+                  </p>
+                  <p className="text-sm mt-0.5" style={{ color: "var(--color-primary)" }}>
+                    {job.company}
+                  </p>
+                  <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
+                    {job.location}
+                  </p>
+                </div>
+                <span className="text-sm shrink-0" style={{ color: "var(--muted)" }}>
+                  {job.period}
+                </span>
+              </div>
+              <ul className="flex flex-col gap-1.5">
+                {job.points.map((pt, i) => (
+                  <li key={i} className="text-sm leading-relaxed flex gap-2" style={{ color: "var(--muted)" }}>
+                    <span style={{ color: "var(--color-primary)" }}>·</span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Skills */}
       <section className="mb-12">
         <h2 className="text-xl font-semibold mb-6" style={{ color: "var(--foreground)" }}>
           Skills
@@ -90,18 +161,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 证书（可选） */}
-      <section className="mb-12">
-        <h2 className="text-xl font-semibold mb-6" style={{ color: "var(--foreground)" }}>
-          Certifications
-        </h2>
-        <p className="text-sm" style={{ color: "var(--muted)" }}>
-          {/* 有证书就填在这里，没有可以删掉整个 section */}
-          Add your certifications here (e.g. AWS Cloud Practitioner, Google IT Support, etc.)
-        </p>
-      </section>
-
-      {/* Resume 下载 */}
+      {/* Resume download */}
       <section>
         <h2 className="text-xl font-semibold mb-4" style={{ color: "var(--foreground)" }}>
           Resume
@@ -112,12 +172,12 @@ export default function AboutPage() {
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-opacity hover:opacity-80"
           style={{ background: "var(--color-primary)", color: "#0a0a0a" }}
         >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+              d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3" />
+          </svg>
           Download PDF Resume
         </a>
-        <p className="text-xs mt-3" style={{ color: "var(--muted)" }}>
-          {/* 记得把你的 resume.pdf 放进 public 文件夹 */}
-          Place your resume.pdf in the /public folder to enable this download.
-        </p>
       </section>
     </div>
   );
