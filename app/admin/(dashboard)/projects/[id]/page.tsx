@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ProjectForm } from "../_components/ProjectForm";
 import { ScreenshotsSection } from "../_components/ScreenshotsSection";
-import { updateProject } from "../actions";
 
 export const metadata = { title: "Edit Project | Admin" };
 

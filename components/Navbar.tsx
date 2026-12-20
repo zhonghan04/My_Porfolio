@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -47,7 +48,9 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* 手机版汉堡按钮 */}
+        {/* Theme toggle + 手机版汉堡按钮 */}
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         <button
           className="md:hidden p-2 rounded transition-colors"
           style={{ color: "var(--muted)" }}
@@ -64,6 +67,7 @@ export default function Navbar() {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {/* 手机版展开菜单 */}
