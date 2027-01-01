@@ -2,14 +2,14 @@
 
 A full-stack personal portfolio with a private admin dashboard, built to showcase projects and serve as a talking point in technical interviews.
 
-**Live site:** _coming soon (Phase 8)_  
+**Live site:** https://my-porfolio-wongteam.vercel.app  
 **GitHub:** https://github.com/zhonghan04/My_Porfolio
 
 ---
 
-## Screenshots
+## Screenshot
 
-> _Add screenshots here after deployment_
+![Home page](docs/screenshot-home.png)
 
 ---
 
@@ -122,7 +122,7 @@ Public sign-up is disabled in Supabase Auth — only the owner account can log i
 
 ## Local Setup
 
-**Requirements:** Node.js 20+, a Supabase project
+**Requirements:** Node.js 22+, a Supabase project
 
 ```bash
 # 1. Clone
@@ -136,19 +136,22 @@ npm install
 cp .env.example .env.local
 # Fill in NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
 # from your Supabase project: Settings > API
+# Set NEXT_PUBLIC_SITE_URL to http://localhost:3000 for local development
 
 # 4. Database setup
 # Run supabase/migrations/001_initial.sql in Supabase SQL Editor
 # Run supabase/migrations/002_write_policies.sql
 # Create a 'project-images' storage bucket (set as Public)
 # Run supabase/migrations/003_storage_policies.sql
+# Publish at least one project (or run 004_seed_projects.sql):
+# the production build fails if there are no published projects
 
 # 5. Start
 npm run dev
 # → http://localhost:3000
 ```
 
-**GitHub Actions CI** requires these repository secrets (Settings → Secrets → Actions):
+**GitHub Actions CI** runs lint, type check, unit tests and a production build on every push and pull request to `main`. The build reads published projects from Supabase, so it fails without these repository secrets (Settings → Secrets and variables → Actions):
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `NEXT_PUBLIC_SITE_URL`
