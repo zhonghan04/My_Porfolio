@@ -37,8 +37,8 @@ Stack: Next.js 16 App Router, TypeScript, Tailwind CSS v4, Supabase (Postgres + 
 (
   'Customer Receipt Lucky Draw System',
   'customer-lucky-draw-system',
-  'Web-based customer registration and receipt upload system for a real-world promotional lucky draw campaign.',
-  'A real-world client project — a web application for a promotional lucky draw campaign. Customers register personal details and upload purchase receipts to enter the draw.
+  'Web-based customer registration and receipt upload system for a promotional lucky draw campaign.',
+  'A diploma group project — a web application for a promotional lucky draw campaign. Customers register personal details and upload purchase receipts to enter the draw.
 
 My contributions:
 - Designed the database schema with Primary/Foreign Keys

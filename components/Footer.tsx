@@ -28,7 +28,7 @@ export default async function Footer() {
             GitHub
           </Link>
           <Link
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/zhong-han-wong-94b659384"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "var(--muted)" }}

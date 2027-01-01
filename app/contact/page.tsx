@@ -21,9 +21,8 @@ const links = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/yourprofile",
-    // 换成你真实的 LinkedIn 链接
-    href: "https://linkedin.com",
+    value: "linkedin.com/in/zhong-han-wong-94b659384",
+    href: "https://www.linkedin.com/in/zhong-han-wong-94b659384",
     description: "Connect with me professionally.",
   },
 ];

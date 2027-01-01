@@ -83,7 +83,7 @@ export default function AboutPage() {
               </p>
             </div>
             <span className="text-sm" style={{ color: "var(--muted)" }}>
-              Aug 2024 – Aug 2026
+              Aug 2024 – Jul 2026
             </span>
           </div>
         </div>
